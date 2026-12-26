@@ -18,7 +18,7 @@ jobs:
           node-version: 22
       - name: Install Meteor
         run: |
-          npx -y meteor@${{ matrix.meteor }} install
+          curl -fsSL "https://install.meteor.com/?release=${{ matrix.meteor }}" | sh
           echo "$HOME/.meteor" >> "$GITHUB_PATH"
       - name: Install test dependencies
         run: npm install --no-save --no-audit --no-fund puppeteer@23 chai@4
