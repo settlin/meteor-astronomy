@@ -16,6 +16,12 @@ Astronomy documentation can be found [here](http://jagi.github.io/meteor-astrono
 It has not been updated for Meteor 2.x/3.0.
 But for now, there is an async method for every sync method we have. eg: saveAsync, insertAsync, updateAsync, getModifierAsync etc.
 
+### Async event handlers
+
+The async write methods (`saveAsync`, `removeAsync`, `insertAsync`, `updateAsync`, `upsertAsync`) wait for an event handler that returns a promise before they run the next handler or write. So an async `before*` handler can call `preventDefault` after an `await`, and a rejected handler rejects the call. An `after*` handler runs after the write, so its rejection rejects the call but does not undo the write.
+
+The sync methods and the client simulation of a Meteor method do not wait. `beforeInit`, `afterInit`, `beforeFind`, `afterFind`, `toJSONValue` and `fromJSONValue` handlers are never awaited.
+
 ## Tutorials
 
 You can learn more about Astronomy by watching video tutorials that I'm creating. I'm trying to add a new one every week. You can access them here https://goo.gl/9gnrav
