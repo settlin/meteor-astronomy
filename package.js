@@ -139,6 +139,9 @@ Package.onTest(function(api) {
   api.addFiles("test/mongo/server.js", "server");
   api.addFiles("test/mongo/hooks.js", "server");
   api.addFiles("test/mongo/client.js", "client");
+  api.addFiles(["test/mongo/methods_classes.js", "test/mongo/methods.js"], ["client", "server"]);
+  api.addFiles("test/mongo/methods_server.js", "server");
+  api.addFiles("test/mongo/methods_client.js", "client");
   // Modules - Indexes.
   api.addFiles(
     [
