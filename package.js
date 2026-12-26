@@ -10,7 +10,7 @@ Npm.depends({
 });
 
 Package.onUse(function(api) {
-  api.versionsFrom("2.12");
+  api.versionsFrom(["2.12", "3.0.4"]);
 
   api.use(
     [
@@ -31,9 +31,10 @@ Package.onUse(function(api) {
 ////////////////////////////////////////////////////////////////////////////////
 
 Package.onTest(function(api) {
+  api.versionsFrom(["2.12", "3.0.4"]);
   api.use(
     [
-      "meteortesting:mocha",
+      "meteortesting:mocha@3.2.0",
       "tinytest",
       "ecmascript",
       "es5-shim",
