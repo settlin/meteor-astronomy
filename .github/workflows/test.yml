@@ -1,0 +1,26 @@
+name: test
+on:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        meteor: ['2.16']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Meteor
+        run: |
+          curl -fsSL "https://install.meteor.com/?release=${{ matrix.meteor }}" | sh
+          echo "$HOME/.meteor" >> "$GITHUB_PATH"
+      - name: Install test dependencies
+        run: npm install --no-save --no-audit --no-fund puppeteer@23 chai@4
+      - name: Run tests
+        run: scripts/test.sh ${{ matrix.meteor }}
