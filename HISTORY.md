@@ -1,3 +1,7 @@
+# 2.9.0
+- The async write methods await event handlers in registration order, including those of nested and list fields. `preventDefault`, `stopPropagation` and `stopImmediatePropagation` work after an `await`, and a rejected handler rejects the call.
+- A handler that returns a promise now delays the write. Start work you do not want to wait for without returning its promise, and catch its errors.
+
 # [2.7.1](/releases/tag/2.7.1) (2019-01-05)
 - Fix #671 by introducing several logging flags:
 ```js
