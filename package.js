@@ -113,9 +113,9 @@ Package.onTest(function(api) {
       "test/modules/events/order.js",
       "test/modules/events/propagation.js",
       "test/modules/events/cancelable.js",
-      // "test/modules/events/order_async.js",
-      // "test/modules/events/propagation_async.js",
-      // "test/modules/events/cancelable_async.js",
+      "test/modules/events/order_async.js",
+      "test/modules/events/propagation_async.js",
+      "test/modules/events/cancelable_async.js",
     ],
     ["client", "server"]
   );
@@ -134,6 +134,10 @@ Package.onTest(function(api) {
     ],
     ["client", "server"]
   );
+  // Real MongoDB. Keep last: it defines a class backed by a stored collection.
+  api.addFiles("test/mongo/classes.js", ["client", "server"]);
+  api.addFiles("test/mongo/server.js", "server");
+  api.addFiles("test/mongo/client.js", "client");
   // Modules - Indexes.
   api.addFiles(
     [
