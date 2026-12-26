@@ -137,6 +137,7 @@ Package.onTest(function(api) {
   // Real MongoDB. Keep last: it defines a class backed by a stored collection.
   api.addFiles("test/mongo/classes.js", ["client", "server"]);
   api.addFiles("test/mongo/server.js", "server");
+  api.addFiles("test/mongo/hooks.js", "server");
   api.addFiles("test/mongo/client.js", "client");
   // Modules - Indexes.
   api.addFiles(

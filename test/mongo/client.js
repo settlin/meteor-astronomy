@@ -49,6 +49,13 @@ mongoTest('Mongo - client - a rejected insert is rolled back', async (test) => {
   test.isFalse(!!docs.findOne({ title: 'x' }), 'the document is not in the client cache');
 });
 
+mongoTest('Mongo - client - an insert refused by an async server hook is rolled back', async (test) => {
+  const doc = new MongoDoc({ title: 'refused later' });
+  test.isTrue(!!(await rejection(doc.saveAsync())), 'the server rejects the insert');
+  await settle();
+  test.isFalse(!!docs.findOne({ title: 'refused later' }), 'the document is not in the client cache');
+});
+
 mongoTest('Mongo - client - a rejected class remove is rolled back', async (test) => {
   await locked('cr');
   test.isTrue(!!(await rejection(MongoDoc.removeAsync('cr'))), 'the server rejects the remove');

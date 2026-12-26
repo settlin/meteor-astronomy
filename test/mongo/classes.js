@@ -14,6 +14,13 @@ const lock = (e) => {
     e.preventDefault();
   }
 };
+// Refuses on the server only after an await.
+const refuseLater = async (e) => {
+  if (Meteor.isServer && e.currentTarget.title === 'refused later') {
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    e.preventDefault();
+  }
+};
 
 export const MongoDoc = Class.create({
   name: 'MongoDoc',
@@ -25,7 +32,7 @@ export const MongoDoc = Class.create({
     locked: { type: Boolean, default: false },
   },
   events: {
-    beforeSave: [record('beforeSave'), lock],
+    beforeSave: [record('beforeSave'), lock, refuseLater],
     beforeInsert: record('beforeInsert'),
     afterInsert: record('afterInsert'),
     beforeUpdate: record('beforeUpdate'),
