@@ -1,3 +1,7 @@
+# 2.8.3
+
+- The `/Astronomy/*` storage methods ignore a `trusted` argument from the caller.
+
 # [2.7.1](/releases/tag/2.7.1) (2019-01-05)
 - Fix #671 by introducing several logging flags:
 ```js
