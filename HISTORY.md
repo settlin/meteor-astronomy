@@ -1,3 +1,12 @@
+# 3.0.1
+
+Fixes, mostly for Meteor 3. No API changes.
+- Model methods: `name + "Async"` is a function, and `callMethodAsync` calls the method. A method declared with an `Async` name is no longer replaced.
+- On a Meteor 3 server the `/Astronomy/insert`, `update`, `upsert`, `remove`, `execute` and `validate` methods use async collection calls, so the client `save`, `update`, `upsert`, `remove`, `validate` and model methods with a callback work.
+- The client simulation of `/Astronomy/executeAsync` writes synchronously, so its writes show at once and are rolled back if the server refuses them. A rejected simulation is no longer reported as unhandled.
+- `validateAllAsync` exists on documents and resolves or rejects with the result. `validateAsync` handles nested field names, `modified: true` on a Meteor 3 server, and a missing list.
+- A class with indexes can be defined on a Meteor 3 server.
+
 # 3.0.0
 
 Breaking changes from 2.8.x:
