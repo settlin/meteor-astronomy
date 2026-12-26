@@ -62,3 +62,11 @@ mongoTest('Mongo - client - a rejected class update is rolled back', async (test
   await settle();
   test.equal(docs.findOne('cu').title, 'kept');
 });
+
+mongoTest('Mongo - client - class insert, update, upsert and remove', async (test) => {
+  const id = await MongoDoc.insertAsync({ title: 'class' });
+  test.isTrue(!!id, 'insertAsync returns the new id');
+  test.equal(await MongoDoc.updateAsync(id, { $set: { title: 'changed' } }), 1);
+  await MongoDoc.upsertAsync(id, { $set: { title: 'upserted' } });
+  test.equal(await MongoDoc.removeAsync(id), 1);
+});
