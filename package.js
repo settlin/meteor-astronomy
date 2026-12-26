@@ -1,6 +1,6 @@
 Package.describe({
   name: "settlin:astronomy",
-  version: "2.9.0",
+  version: "3.0.0",
   summary: "Model layer for Meteor",
   git: "https://github.com/settlin/meteor-astronomy.git"
 });
