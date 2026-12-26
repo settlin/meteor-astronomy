@@ -8,7 +8,7 @@ async function locked(id) {
   await new Promise((resolve, reject) => Meteor.call('mongoTest.seedLocked', id, (error) => (error ? reject(error) : resolve())));
   await new Promise((resolve) => Meteor.subscribe('mongoTest.locked', resolve));
   await settle();
-  return docs.findOne(id);
+  return MongoDoc.findOne(id);
 }
 
 async function rejection(promise) {
