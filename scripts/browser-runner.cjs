@@ -10,7 +10,7 @@ const puppeteer = require('puppeteer');
 	});
 	const page = await browser.newPage();
 	page.on('console', (msg) => console.log(msg.text()));
-	page.on('pageerror', (err) => console.log(`PAGE ERROR ${err.message}`));
+	page.on('pageerror', (err) => console.log(`PAGE ERROR ${err.stack || err.message}`));
 	await page.goto(url);
 	await page.waitForFunction(
 		'window.testsDone || (window.TEST_STATUS && window.TEST_STATUS.DONE)',
@@ -19,9 +19,12 @@ const puppeteer = require('puppeteer');
 	const failures = await page.evaluate(
 		'window.TEST_STATUS ? window.TEST_STATUS.FAILURES : window.testFailures',
 	);
-	console.log(`CLIENT RUN DONE failures=${failures}`);
+	const ran = await page.evaluate(() => window.TEST_STATUS
+		? null
+		: document.querySelectorAll('#mocha li.test').length);
+	console.log(`CLIENT RUN DONE failures=${failures}${ran === null ? '' : ` mocha-tests=${ran}`}`);
 	await browser.close();
-	process.exit(failures ? 1 : 0);
+	process.exit(failures || ran === 0 ? 1 : 0);
 })().catch((err) => {
 	console.error(err);
 	process.exit(2);
