@@ -40,3 +40,25 @@ mongoTest('Mongo - client - a rejected update is rolled back', async (test) => {
   await settle();
   test.equal(docs.findOne('u').title, 'kept');
 });
+
+mongoTest('Mongo - client - a rejected insert is rolled back', async (test) => {
+  await new Promise((resolve) => Meteor.subscribe('mongoTest.locked', resolve));
+  const doc = new MongoDoc({ title: 'x', locked: true });
+  test.isTrue(!!(await rejection(doc.saveAsync())), 'the server rejects the insert');
+  await settle();
+  test.isFalse(!!docs.findOne({ title: 'x' }), 'the document is not in the client cache');
+});
+
+mongoTest('Mongo - client - a rejected class remove is rolled back', async (test) => {
+  await locked('cr');
+  test.isTrue(!!(await rejection(MongoDoc.removeAsync('cr'))), 'the server rejects the remove');
+  await settle();
+  test.isTrue(!!docs.findOne('cr'), 'the document is still in the client cache');
+});
+
+mongoTest('Mongo - client - a rejected class update is rolled back', async (test) => {
+  await locked('cu');
+  test.isTrue(!!(await rejection(MongoDoc.updateAsync('cu', { $set: { title: 'changed' } }))), 'the server rejects the update');
+  await settle();
+  test.equal(docs.findOne('cu').title, 'kept');
+});
