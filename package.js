@@ -106,6 +106,7 @@ Package.onTest(function(api) {
     ],
     ["client", "server"]
   );
+  api.addFiles("test/modules/storage/methods_trusted.js", "server");
   // Modules - Events.
   api.addFiles(
     [
