@@ -42,7 +42,8 @@ methodTest('Methods - client - class insert, update, upsert and remove with a ca
 });
 
 methodTest('Methods - client - model method with a callback', async (test) => {
-  const doc = new MethodDoc({ title: 'hello' });
+  // a stored document, which the server method has to look up
+  const doc = await seed('callback', { title: 'hello' });
   test.equal(await withCallback((done) => doc.greet('a', 'b', done)), 'hello:a:b');
   test.equal(await withCallback((done) => doc.callMethod('greet', 'a', 'b', done)), 'hello:a:b');
   test.equal(await withCallback((done) => doc.applyMethod('greet', ['a', 'b'], done)), 'hello:a:b');
