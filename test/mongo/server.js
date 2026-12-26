@@ -2,6 +2,14 @@ import { Meteor } from 'meteor/meteor';
 import { Class } from 'meteor/settlin:astronomy';
 import { MongoDoc, docs, events, mongoTest } from './classes.js';
 
+Meteor.publish('mongoTest.locked', () => docs.find({ locked: true }));
+Meteor.methods({
+  async 'mongoTest.seedLocked'(id) {
+    await docs.rawCollection().deleteMany({ _id: id });
+    await docs.rawCollection().insertOne({ _id: id, title: 'kept', count: 1, locked: true });
+  },
+});
+
 const stored = (id) => docs.rawCollection().findOne({ _id: id });
 
 async function seed(values = {}) {

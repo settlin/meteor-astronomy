@@ -1,4 +1,5 @@
 import { Class } from 'meteor/settlin:astronomy';
+import { Meteor } from 'meteor/meteor';
 import { Mongo } from 'meteor/mongo';
 
 // A named collection is stored in MongoDB. The other tests use in-memory
@@ -7,6 +8,12 @@ export const docs = new Mongo.Collection('astronomy_mongo_test');
 
 export const events = [];
 const record = (name) => () => events.push(name);
+// The server refuses to change a locked document; the client simulation allows it.
+const lock = (e) => {
+  if (Meteor.isServer && e.currentTarget.locked) {
+    e.preventDefault();
+  }
+};
 
 export const MongoDoc = Class.create({
   name: 'MongoDoc',
@@ -15,15 +22,16 @@ export const MongoDoc = Class.create({
   fields: {
     title: String,
     count: { type: Number, default: 0 },
+    locked: { type: Boolean, default: false },
   },
   events: {
-    beforeSave: record('beforeSave'),
+    beforeSave: [record('beforeSave'), lock],
     beforeInsert: record('beforeInsert'),
     afterInsert: record('afterInsert'),
     beforeUpdate: record('beforeUpdate'),
     afterUpdate: record('afterUpdate'),
     afterSave: record('afterSave'),
-    beforeRemove: record('beforeRemove'),
+    beforeRemove: [record('beforeRemove'), lock],
     afterRemove: record('afterRemove'),
   },
 });
