@@ -53,25 +53,26 @@ Tinytest.addAsync('Modules - Events - Cancelable Async', async function(test) {
 
   let event = new CancelableEvent();
 
+  // test.throws does not wait for a promise, so the rejection is awaited here
+  const rejectsAsPrevented = async () => {
+    let error;
+    try {
+      await event.saveAsync();
+    } catch (e) {
+      error = e;
+    }
+    test.equal(error && error.error, 'prevented', 'the save should be prevented');
+  };
+
   // Prevent nested.
   event.prevent = false;
   event.preventNested = true;
-  test.throws(
-    async function() {
-      await event.saveAsync();
-    },
-    'Operation prevented [prevented]'
-  );
+  await rejectsAsPrevented();
 
   // Prevent.
   event.prevent = true;
   event.preventNested = false;
-  test.throws(
-    async function() {
-      await event.saveAsync();
-    },
-    'Operation prevented [prevented]'
-  );
+  await rejectsAsPrevented();
 
   // Do not prevent.
   event.prevent = false;

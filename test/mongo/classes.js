@@ -30,6 +30,8 @@ export const MongoDoc = Class.create({
 
 // Reports a rejected promise as a test failure.
 export const mongoTest = (name, run) => Tinytest.addAsync(name, async (test) => {
+  // tests that call reset() empty the class registry
+  Class.classes[MongoDoc.getName()] = MongoDoc;
   try {
     await run(test);
   } catch (error) {
