@@ -14,7 +14,7 @@ const stored = (id) => docs.rawCollection().findOne({ _id: id });
 
 async function seed(values = {}) {
   await docs.rawCollection().deleteMany({});
-  await docs.rawCollection().insertOne({ _id: 'a', title: 'first', count: 1, ...values });
+  await docs.rawCollection().insertOne({ _id: 'a', title: 'first', count: 1, locked: false, ...values });
   events.length = 0;
   return MongoDoc.findOneAsync('a');
 }
