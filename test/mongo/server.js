@@ -1,4 +1,5 @@
 import { Meteor } from 'meteor/meteor';
+import { Mongo } from 'meteor/mongo';
 import { Class } from 'meteor/settlin:astronomy';
 import { MongoDoc, docs, events, mongoTest } from './classes.js';
 
@@ -8,6 +9,38 @@ Meteor.methods({
     await docs.rawCollection().deleteMany({ _id: id });
     await docs.rawCollection().insertOne({ _id: id, title: 'kept', count: 1, locked: true });
   },
+});
+
+const guardedDocs = new Mongo.Collection('astronomy_guarded_test');
+const GuardedDoc = Class.create({
+  name: 'GuardedDoc',
+  collection: guardedDocs,
+  fields: { title: String },
+});
+
+mongoTest('Mongo - methods - ignore "trusted" from the caller', async (test) => {
+  Class.classes.GuardedDoc = GuardedDoc;
+  await guardedDocs.rawCollection().deleteMany({});
+  await guardedDocs.rawCollection().insertOne({ _id: 'a', title: 'kept' });
+  const many = { className: 'GuardedDoc', selector: { title: 'kept' }, trusted: true };
+  const calls = {
+    insert: { className: 'GuardedDoc', rawDoc: { title: 'added' }, trusted: true },
+    update: { ...many, modifier: { $set: { title: 'changed' } }, options: {} },
+    upsert: { ...many, modifier: { $set: { title: 'changed' } }, options: {} },
+    remove: many,
+  };
+  for (const [name, args] of Object.entries(calls)) {
+    for (const method of [`/Astronomy/${name}`, `/Astronomy/${name}Async`]) {
+      let error;
+      try {
+        await Meteor.server.method_handlers[method].call({}, { ...args });
+      } catch (e) {
+        error = e;
+      }
+      test.equal(error && error.error, 403, `${method} must refuse`);
+    }
+  }
+  test.equal(await guardedDocs.rawCollection().find({}).toArray(), [{ _id: 'a', title: 'kept' }]);
 });
 
 const stored = (id) => docs.rawCollection().findOne({ _id: id });

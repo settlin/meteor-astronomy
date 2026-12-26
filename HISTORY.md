@@ -1,6 +1,7 @@
 # 3.0.0
 
 Breaking changes from 2.8.x:
+- The `/Astronomy/*` storage methods ignore a `trusted` argument from the caller.
 - Class `updateAsync` and `upsertAsync` and document `removeAsync` finish when the returned promise resolves, not before the call returns. Await them.
 - Client `doc.removeAsync` and the class write methods call the `/Astronomy/*Async` methods.
 - The async write methods await event handlers in registration order, including those of nested and list fields. `preventDefault`, `stopPropagation` and `stopImmediatePropagation` work after an `await`, and a rejected handler rejects the call.
