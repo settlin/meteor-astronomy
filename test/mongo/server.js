@@ -1,4 +1,5 @@
 import { Meteor } from 'meteor/meteor';
+import { Class } from 'meteor/settlin:astronomy';
 import { MongoDoc, docs, events, mongoTest } from './classes.js';
 
 const stored = (id) => docs.rawCollection().findOne({ _id: id });
@@ -102,6 +103,7 @@ mongoTest('Mongo - async - class remove', async (test) => {
 // Apps still on Meteor 2 use the sync API, which must keep working there.
 if (!Meteor.isFibersDisabled) {
   Tinytest.add('Mongo - sync - insert, update, reload, remove', (test) => {
+    Class.classes[MongoDoc.getName()] = MongoDoc;
     docs.remove({});
     const doc = new MongoDoc({ title: 'sync' });
     const id = doc.save();
